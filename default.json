@@ -10,7 +10,7 @@
   "packageRules": [
     {
       "matchUpdateTypes": ["minor", "major", "patch", "pin", "pinDigest", "digest"],
-      "minimumReleaseAge": "7 days",
+      "minimumReleaseAge": "2 days",
       "prCreation": "not-pending"
     },
     {
