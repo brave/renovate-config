@@ -1,6 +1,8 @@
 overrides:
     simple-git: 4.2.0
     protobufjs: 8.8.1
+    "glob@>=9.0.0 <14.0.6": 14.0.7
+    "tar@>=7.0.0 <8.0.2": 8.0.3
 allowBuilds:
     core-js-pure: true
     dtrace-provider: true
