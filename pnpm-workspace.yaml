@@ -1,7 +1,7 @@
 overrides:
     simple-git: 4.2.0
     protobufjs: 8.8.1
-    "glob@>=9.0.0 <14.0.6": 14.0.7
+    "glob@>=9.0.0 <14.0.6": 15.0.3
     "tar@>=7.0.0 <8.0.2": 8.0.3
     "minimatch@>=11.0.6 <11.0.10": 11.0.10
 allowBuilds:
