@@ -21,6 +21,6 @@
     },
     "homepage": "https://github.com/brave/renovate-config#README.md",
     "dependencies": {
-        "renovate": "45.20.1"
+        "renovate": "45.28.0"
     }
 }
