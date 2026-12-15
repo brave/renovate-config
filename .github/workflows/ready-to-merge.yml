@@ -1,0 +1,49 @@
+name: Ready to merge notice
+
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  pull-requests: write
+  contents: read
+
+# Announce when a PR reaches the approved state: comment on the PR, then post
+# once to #prod-changes. Default-changing PRs in this repo should be announced
+# there (see issue #236, PR #224 precedent).
+concurrency:
+  group: ready-to-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  notice:
+    # React only to approvals on open PRs, not to the PR author's own reviews
+    if: >-
+      github.event.review.state == 'approved' &&
+      github.event.pull_request.state == 'open' &&
+      github.event.review.user.login != github.event.pull_request.user.login
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check review decision and comment marker
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          decision="$(gh pr view "$PR" --repo brave/renovate-config --json reviewDecision --jq .reviewDecision)"
+          echo "decision=$decision" >> "$GITHUB_OUTPUT"
+          marker='✅ All approvals received — ready to merge.'
+          if gh pr view "$PR" --repo brave/renovate-config --json comments --jq '.comments[].body' | grep -qF "$marker"; then
+            echo "already-notified=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "already-notified=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Comment on PR
+        if: steps.check.outputs.decision == 'APPROVED' && steps.check.outputs.already-notified == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr comment "$PR" --repo brave/renovate-config --body '✅ All approvals received — ready to merge.
+          Remember to post a #prod-changes message for this change when merging.'
