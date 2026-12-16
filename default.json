@@ -6,11 +6,12 @@
       ":pinDevDependencies"
   ],
   "branchNameStrict": true,
+  "minimumReleaseAge": "2 days",
+  "minimumReleaseAgePackageManagerSync": true,
   "postUpdateOptions": ["gomodTidyAll"],
   "packageRules": [
     {
       "matchUpdateTypes": ["minor", "major", "patch", "pin", "pinDigest", "digest"],
-      "minimumReleaseAge": "2 days",
       "prCreation": "not-pending"
     },
     {
